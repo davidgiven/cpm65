@@ -11,6 +11,7 @@
 #include <sstream>
 #include <map>
 #include <fmt/format.h>
+#include <utility>
 
 static uint8_t ram[0x10000];
 static uint16_t base = 0;
@@ -22,7 +23,7 @@ template <typename... T>
 void error(fmt::format_string<T...> fmt, T&&... args)
 {
     fmt::print(stderr, "xextocom: ");
-    fmt::print(stderr, fmt, args...);
+    fmt::print(stderr, fmt, std::forward<T>(args)...);
     fputc('\n', stderr);
     exit(1);
 }
