@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <fmt/format.h>
+#include <utility>
 #include <fstream>
 #include <set>
 #include <filesystem>
@@ -21,7 +22,7 @@ static bool verbose = false;
 template <typename... T>
 void error(fmt::format_string<T...> fmt, T&&... args)
 {
-    fmt::print(stderr, fmt, args...);
+    fmt::print(stderr, fmt, std::forward<T>(args)...);
     fputc('\n', stderr);
     exit(1);
 }

@@ -11,8 +11,8 @@
 ;
 ; ---------------------------------------------------------------------------
 
-#include "zif.inc"
-#include "cpm65.inc"
+#include <zif.inc>
+#include <cpm65.inc>
 #include "k-1013.inc"
 
 NSTAG = 8                   ; Number of sectors to stagger per track

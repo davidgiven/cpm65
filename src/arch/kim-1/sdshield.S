@@ -17,7 +17,7 @@
 ;       Adapted to the 6502
 ;
 
-#include "zif.inc"
+#include <zif.inc>
 #include "parproto.inc"
 
 .section .zp, "zax", @nobits

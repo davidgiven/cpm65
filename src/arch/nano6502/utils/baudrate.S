@@ -8,8 +8,8 @@
 ;
 ; ---------------------------------------------------------------------------
 
-#include "zif.inc"
-#include "cpm65.inc"
+#include <zif.inc>
+#include <cpm65.inc>
 
 ; UART IO bank addresses
 IO_page_reg = $00

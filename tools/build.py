@@ -229,6 +229,7 @@ def mametest(
             "touch $[outs[0]]",
         ],
         label="MAMETEST",
+        sandboxed=False,
     )
 
 

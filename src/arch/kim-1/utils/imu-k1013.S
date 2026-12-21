@@ -8,8 +8,8 @@
 ;
 ; ---------------------------------------------------------------------------
 
-#include "zif.inc"
-#include "cpm65.inc"
+#include <zif.inc>
+#include <cpm65.inc>
 #include "k-1013.inc"
 
 DMA_BUFFER = $fd00          ; We are using the 256-byte page just below the disk

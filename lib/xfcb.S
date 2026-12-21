@@ -1,5 +1,5 @@
-#include "cpm65.inc"
-#include "zif.inc"
+#include <cpm65.inc>
+#include <zif.inc>
 
 ZEROPAGE
 __fcb: .fill 2

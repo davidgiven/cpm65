@@ -1,8 +1,6 @@
-from build.ab import simplerule, emit, Rule, Target
+from build.ab import simplerule, Rule, Target
 from build.llvm import llvmprogram
 from tools.build import unixtocpm
-
-emit("FPC ?= fpc")
 
 simplerule(
     name="pasc-cross",
@@ -55,8 +53,11 @@ def pascalm_load(self, name, src: Target):
         outs=["=out.obb"],
         deps=["tools/cpmemu", "third_party/pascal-m+loader"],
         commands=[
-            'chronic sh -c "$[deps[0]] $[deps[1]] -pA=$(dir $[ins[0]]) -pB=$(dir $[outs[0]])'
-            + ' a:$(notdir $[ins[0]]) b:$(notdir $[outs[0]]); test -f $[outs[0]]"'
+            'chronic sh -c "$[deps[0]] $[deps[1]]'
+            + ' -pA=$[dirname(filenameof(ins[0]))]/'
+            + ' -pB=$[dirname(filenameof(outs[0]))]/'
+            + ' a:$[basename(filenameof(ins[0]))] b:$[basename(filenameof(outs[0]))];'
+            + ' test -f $[outs[0]]"'
         ],
         label="PASCALM-LOAD",
     )

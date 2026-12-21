@@ -20,7 +20,7 @@
 ;       Fixed error return for read/write
 ;
 
-#include "zif.inc"
+#include <zif.inc>
 #include "parproto.inc"
 
 .section .zp, "zax", @nobits

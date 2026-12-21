@@ -2,12 +2,12 @@
 ; This file is licensed under the terms of the 2-clause BSD license. Please
 ; see the COPYING file in the root project directory for the full text.
 
-#include "zif.inc"
-#include "cpm65.inc"
-#include "wait.inc"
-#include "driver.inc"
+#include <zif.inc>
+#include <cpm65.inc>
+#include <wait.inc>
+#include <driver.inc>
 #include "vic20.inc"
-#include "jumptables.inc"
+#include <jumptables.inc>
 
 SCREEN_WIDTH = 40
 SCREEN_HEIGHT = 24

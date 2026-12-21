@@ -113,6 +113,7 @@ system), FreePascal (because the MADS assembler is written in Pascal), 64tass
 (for the Super Nintendo 65816 stuff). Use these Debian packages:
 
     cc1541 cpmtools libfmt-dev fp-compiler moreutils mame srecord 64tass libreadline-dev
+    gawk libelf-dev
 
 There are also automated tests which use `mame` to emulate a reasonable number
 of the platforms, to verify that they actually work. To use this, install

@@ -2,8 +2,8 @@
 ; This file is licensed under the terms of the 2-clause BSD license. Please
 ; see the COPYING file in the root project directory for the full text.
 
-#include "cpm65.inc"
-#include "zif.inc"
+#include <cpm65.inc>
+#include <zif.inc>
 #include "bdos.inc"
 
 ; When called by the BIOS, it passes in the BIOS entrypoint address in XA.

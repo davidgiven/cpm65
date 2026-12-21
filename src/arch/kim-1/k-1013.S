@@ -4,7 +4,7 @@
 
 ; KIM-1 port Copyright © 2024 Eduardo Casino
 
-#include "zif.inc"
+#include <zif.inc>
 #include "kim-1.inc"
 #include "k-1013.inc"
 
