@@ -8,8 +8,8 @@
 ;
 ; ---------------------------------------------------------------------------
 
-#include "zif.inc"
-#include "cpm65.inc"
+#include <zif.inc>
+#include <cpm65.inc>
 
 ; Color RAM bank addresses
 IO_page_reg = $00

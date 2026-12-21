@@ -17,10 +17,10 @@
 ; - 600 series:
 ;       + Model 600 polled keyboard @ $df00, and 64x16 video
 
-#include "zif.inc"
-#include "cpm65.inc"
-#include "driver.inc"
-#include "jumptables.inc"
+#include <zif.inc>
+#include <cpm65.inc>
+#include <driver.inc>
+#include <jumptables.inc>
 
 ZEROPAGE
 

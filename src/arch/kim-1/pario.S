@@ -20,7 +20,7 @@
 ; B2 = Read stroke or ACK, always input
 ;
 
-#include "zif.inc"
+#include <zif.inc>
 #include "kim-1.inc"
 
 ;----------------------------------------------------

@@ -55,7 +55,7 @@
 
 #define CHECK_NULLS 0           // check some null pointer dereferences
 
-#include "cpm65.inc"
+#include <cpm65.inc>
 
 ZEROPAGE
 

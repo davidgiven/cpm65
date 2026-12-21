@@ -8,10 +8,10 @@
 ;
 ; -------------------------------------------------------------------------
 
-#include "zif.inc"
-#include "cpm65.inc"
-#include "driver.inc"
-#include "jumptables.inc"
+#include <zif.inc>
+#include <cpm65.inc>
+#include <driver.inc>
+#include <jumptables.inc>
 
 ZEROPAGE
 

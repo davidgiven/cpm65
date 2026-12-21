@@ -4,9 +4,9 @@
 
 ; KIM-1 port Copyright © 2024 Eduardo Casino
 
-#include "zif.inc"
-#include "cpm65.inc"
-#include "driver.inc"
+#include <zif.inc>
+#include <cpm65.inc>
+#include <driver.inc>
 #include "kim-1.inc"
 
 ZEROPAGE

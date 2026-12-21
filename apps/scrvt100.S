@@ -8,13 +8,13 @@
 ;
 ; -------------------------------------------------------------------------
 
-#include "zif.inc"
+#include <zif.inc>
 
 ; force clang version and not the asm.com version
 
-#include "cpm65.inc"
-#include "driver.inc"
-#include "jumptables.inc"
+#include <cpm65.inc>
+#include <driver.inc>
+#include <jumptables.inc>
 
 ZEROPAGE
 

@@ -1,8 +1,8 @@
-#include "zif.inc"
-#include "cpm65.inc"
-#include "driver.inc"
+#include <zif.inc>
+#include <cpm65.inc>
+#include <driver.inc>
 #include "c64.inc"
-#include "wait.inc"
+#include <wait.inc>
 
 ZEROPAGE
 

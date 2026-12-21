@@ -3,10 +3,10 @@
 ; This file is licensed under the terms of the 2-clause BSD license. Please
 ; see the COPYING file in the root project directory for the full text.
 
-#include "zif.inc"
-#include "cpm65.inc"
-#include "driver.inc"
-#include "jumptables.inc" 	
+#include <zif.inc>
+#include <cpm65.inc>
+#include <driver.inc>
+#include <jumptables.inc>
 IO_page_uart = $01
 IO_page_led = $02
 IO_page_sdcard = $03

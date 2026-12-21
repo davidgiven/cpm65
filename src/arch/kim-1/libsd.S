@@ -15,7 +15,7 @@
 ;   zp_sd_address       - 2 bytes
 ;   zp_sd_currentsector - 4 bytes
 
-#include "zif.inc"
+#include <zif.inc>
 #include "kim-1.inc"
 
 SD_CS   = %00010000

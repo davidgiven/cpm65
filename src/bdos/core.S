@@ -2,9 +2,9 @@
 ; This file is licensed under the terms of the 2-clause BSD license. Please
 ; see the COPYING file in the root project directory for the full text.
 
-#include "cpm65.inc"
-#include "zif.inc"
-#include "jumptables.inc"
+#include <cpm65.inc>
+#include <zif.inc>
+#include <jumptables.inc>
 
 CPM_MACHINE_TYPE = $f ; 6502!
 CPM_SYSTEM_TYPE = 0

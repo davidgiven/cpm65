@@ -4,8 +4,8 @@
 
 ; KIM-1 port Copyright © 2024 Eduardo Casino
 
-#include "zif.inc"
-#include "cpm65.inc"
+#include <zif.inc>
+#include <cpm65.inc>
 #include "kim-1.inc"
 
 DEFDRIVE = $08          ; Default drive number

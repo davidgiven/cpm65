@@ -10,11 +10,11 @@
 
 ; The first track is reserved for the boot code.
 
-#include "zif.inc"
-#include "cpm65.inc"
+#include <zif.inc>
+#include <cpm65.inc>
 #include "atari800.inc"
-#include "driver.inc"
-#include "jumptables.inc"
+#include <driver.inc>
+#include <jumptables.inc>
 
 ZEROPAGE
 

@@ -1,6 +1,6 @@
-#include "zif.inc"
-#include "cpm65.inc"
-#include "driver.inc"
+#include <zif.inc>
+#include <cpm65.inc>
+#include <driver.inc>
 
 .zeropage uloadtmp
 .zeropage ptr

@@ -1,7 +1,7 @@
-#include "zif.inc"
-#include "cpm65.inc"
-#include "driver.inc"
-#include "wait.inc"
+#include <zif.inc>
+#include <cpm65.inc>
+#include <driver.inc>
+#include <wait.inc>
 
 job3      = 0x03
 TRACK3    = 0x0c
