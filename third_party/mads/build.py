@@ -1,6 +1,4 @@
-from build.ab import simplerule, emit, Rule, Targets, Target
-
-emit("FPC ?= fpc")
+from build.ab import simplerule, Rule, Targets, Target
 
 simplerule(
     name="mads",

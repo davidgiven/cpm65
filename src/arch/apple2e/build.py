@@ -37,8 +37,8 @@ llvmrawprogram(
     ],
     linkscript="./apple2e.ld",
     ldflags=[
-        "--defsym=BIOS_SIZE=$$($(LLVM)/llvm-objdump --section-headers $[deps[0]] "
-        + "| gawk --non-decimal-data -f scripts/size.awk)"
+        "--defsym=BIOS_SIZE=`$(LLVM)/llvm-objdump --section-headers $[deps[0]] "
+        + "| gawk --non-decimal-data -f scripts/size.awk`"
     ],
 )
 
