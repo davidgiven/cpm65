@@ -59,7 +59,7 @@
 
 ZEROPAGE
 
-pc:     .fill 2 ; program counter
+ip:     .fill 2 ; program counter
 stack:  .fill 2 ; software stack pointer
 hp:     .fill 2 ; heap pointer
 mp:     .fill 2 
@@ -139,9 +139,9 @@ main:
         sta eofb
 
         lda #>mstart ; start of mcode 
-        sta pc + 1
+        sta ip + 1
         lda #<mstart
-        sta pc
+        sta ip
 
         jsr bdos_GETTPA     ; get end of memory
         dex                 ; the stack is post-decrement
@@ -260,11 +260,11 @@ free_msg:
         ; Add fast 2 to PC
         ;
 incpc2: clc
-        lda pc
+        lda ip
         adc #$02
-        sta pc
+        sta ip
         bcc incpca      ; adjust upper?
-        inc pc + 1
+        inc ip + 1
 incpca: rts
         ;
         ; to HEX
@@ -350,14 +350,14 @@ addget: jsr basead      ; get base address of proper level
         ldy #$01        ; get low part of address
         sec
         lda tmp2l2      ; PC points to high part
-        sbc (pc),y      ; low part add
+        sbc (ip),y      ; low part add
         sta tmp2l2      ; replace
         dey             ; get high part
         lda tmp2l2 + 1
-        sbc (pc),y
+        sbc (ip),y
         sta tmp2l2 + 1  ; tmp2l2 now points to address
-        incr pc
-addg1:  incr pc
+        incr ip
+addg1:  incr ip
         incr tmp2l2     ; subtract 1 from address because LCAP
                         ; this is correct for all calls
         rts             ; return
@@ -368,7 +368,7 @@ sadget: jsr basead
         sec
         ldy #0
         lda tmp2l2      ; get address pointer
-        sbc (pc),y
+        sbc (ip),y
         sta tmp2l2
         bcs addg1
         dec tmp2l2 + 1
@@ -494,10 +494,10 @@ interpr:
 #endif
 #if 0                  // enable for bytecode breakpoints
         sec
-        lda pc+0
+        lda ip+0
         sbc progbase
         tay
-        lda pc+1
+        lda ip+1
         sbc progbase+1
         cmp #$3f        ; high
         bne xxx
@@ -507,9 +507,9 @@ interpr:
 xxx:
 #endif
         ldx #0
-        lda (pc,x)
+        lda (ip,x)
         sta op
-        incr pc
+        incr ip
         cmp #$C7
         bcs notimp      ; opcode out of range
         tay
@@ -584,9 +584,9 @@ msto:   jsr basead      ; get base address of proper level X
 ; MSTN  (4X YY) mark stack with return bytes for function
 ;
 mstn:   ldy #$0
-        lda (pc),y      ; get operand (nr of bytes to fill)
+        lda (ip),y      ; get operand (nr of bytes to fill)
         tay 
-        incr pc         ; increment PC
+        incr ip         ; increment PC
 mstn1:  lda #0
         jsr push        ; push a dummy onto stack
         dey 
@@ -714,10 +714,10 @@ for5:   ldy #$01
         sbc tmp3l2 + 1
         bmi forend
 forlp:  ldy #$00
-        lda (pc),y      ; get jump address in tmp2
+        lda (ip),y      ; get jump address in tmp2
         sta tmp2l2 + 1
         iny 
-        lda (pc),y  
+        lda (ip),y  
         sta tmp2l2
         jmp cas2        ; jump
 for6:   sec         ; downto
@@ -735,7 +735,7 @@ forend: clc
         lda stack + 1
         adc #$00
         sta stack + 1   ; remove for table
-        jsr incpc2      ; increment pc by 2
+        jsr incpc2      ; increment ip by 2
         jmp interpr
         ;
         ; 92 LEQM
@@ -976,16 +976,16 @@ sto8x1: jsr pull        ; get item from stack
         ;
         ; A0 LDC
         ;
-ldc:    lda (pc,x)      ; load 16 bit constant
+ldc:    lda (ip,x)      ; load 16 bit constant
         pha         ; save high part
-        inc pc
+        inc ip
         bne ldc1
-        inc pc + 1
-ldc1:   lda (pc,x)      ; get low part
+        inc ip + 1
+ldc1:   lda (ip,x)      ; get low part
         tay         ; ready for push
-        inc pc
+        inc ip
         bne ldc2
-        inc pc + 1
+        inc ip + 1
 ldc2:   pla         ; high part
         jsr push2       
         jmp tststk
@@ -1000,8 +1000,8 @@ retp:   lda mp      ; reset stackpointer
         sbc #$00        ; setup stack 6 bytes away from MP
         sta stack + 1
         jsr pull2       ; get PC from stack
-        sty pc
-        sta pc + 1
+        sty ip
+        sta ip + 1
         jsr     pull2       ; get Mark pointer
         sty mp
         sta mp + 1
@@ -1227,11 +1227,11 @@ uni1:   jsr pull
         ; B0 LNC
         ;
 lnc:    ldy #$01
-        lda (pc),y
+        lda (ip),y
         eor #$FF        ; complement
         sta tmp2l2
         dey
-        lda (pc),y
+        lda (ip),y
         eor #$FF
         sta tmp2l2 + 1
         incr tmp2l2
@@ -1249,10 +1249,10 @@ fjp:    jsr setup1      ; get boolean from stack
         ; B2 UJP
         ;
 ujp:    ldy #$01
-        lda (pc),Y
+        lda (ip),Y
         sta tmp2l2
         dey
-        lda (pc),Y
+        lda (ip),Y
         sta tmp2l2 + 1
         jmp cas2        ; do jump via use common end
         ;
@@ -1262,11 +1262,11 @@ decb:   jsr setup1
         ldy #$01
         sec
         lda tmp2l2
-        sbc (pc),y
+        sbc (ip),y
         sta tmp2l2
         dey
         lda tmp2l2 + 1
-        sbc (pc),y
+        sbc (ip),y
 decx1:  ldy tmp2l2
         jsr push2
         jsr incpc2
@@ -1278,11 +1278,11 @@ incb:   jsr setup1
         ldy #$01
         clc
         lda tmp2l2
-        adc (pc),y
+        adc (ip),y
         sta tmp2l2
         dey 
         lda tmp2l2 + 1
-        adc (pc),y
+        adc (ip),y
         jmp decx1
         ;
         ; B5 ENT
@@ -1290,11 +1290,11 @@ incb:   jsr setup1
 ent:    ldy #$01        ; index to low part of bytes
         lda stack       ; nr of bytes to reserve on stack
         sec
-        sbc (pc),y
+        sbc (ip),y
         sta stack
         dey
         lda stack + 1
-        sbc (pc),y
+        sbc (ip),y
         sta stack + 1   ; words are reserved now
         jsr incpc2
         jmp tststk      ; check if stack has room
@@ -1305,19 +1305,19 @@ cas:    jsr setup1      ; case nr
         ldy #$01
         sec 
         lda tmp2l2      ; test for less than
-        sbc (pc),y
+        sbc (ip),y
         sta tmp3l2      ; save as index
         dey
         lda tmp2l2 + 1
-        sbc (pc),y
+        sbc (ip),y
         sta tmp3l2 + 1
         bmi casex       ; less than minimum test for else clause
         ldy #$03        ; else is standardized to otherwise
         sec
-        lda (pc),y      ; test for larger than max
+        lda (ip),y      ; test for larger than max
         sbc tmp2l2
         dey
-        lda (pc),y
+        lda (ip),y
         sbc tmp2l2 + 1 
         bmi casex       ; if larger than max
         asl tmp3l2      ; multiply by two for dual word index
@@ -1331,10 +1331,10 @@ cas:    jsr setup1      ; case nr
         inc tmp3l2+1
 cas1:
         clc
-        lda pc
+        lda ip
         adc tmp3l2
         sta tmp3l2
-        lda pc+1
+        lda ip+1
         adc tmp3l2+1
         sta tmp3l2+1    ; tmp3l2 is now the address of the jump word
 
@@ -1353,17 +1353,17 @@ cas1:
 cas2:   clc
         lda tmp2l2      ; adjust address in tmp2 with progbase
         adc progbase
-        sta pc
+        sta ip
         lda tmp2l2 + 1
         adc progbase + 1
-        sta pc + 1
+        sta ip + 1
         jmp interpr
 
 casex:  ldy #$05        ; test for otherwise
-        lda (pc),y
+        lda (ip),y
         sta tmp2l2
         dey
-        lda (pc),y
+        lda (ip),y
         sta tmp2l2 + 1
         
         ora tmp2l2
@@ -1382,12 +1382,12 @@ mov:    jsr mover
         ;
 mover:  jsr setup2          ; tmp2l2 is to and tmp3l2 is from
         ldy #$00
-        lda (pc),y
+        lda (ip),y
         sta tmp1l8 + 1
-        incr pc
-        lda (pc),y
+        incr ip
+        lda (ip),y
         sta tmp1l8
-        incr pc             ; pc is now next instruction
+        incr ip             ; ip is now next instruction
         lda tmp1l8          ; check for zero length moves
         ora tmp1l8+1
         beq mov2
@@ -1419,52 +1419,52 @@ inc1:   jsr setup1
         ; BA LDCS
         ;
 ldcs:   ldy #$07
-ldcs1:  lda (pc),y          ; get char
+ldcs1:  lda (ip),y          ; get char
         jsr push
         dey
         bpl ldcs1           ; if not 8 done interpr
         clc
-        lda #$08            ; PC := pc + 8
-        adc pc
-        sta pc
+        lda #$08            ; PC := ip + 8
+        adc ip
+        sta ip
         bcc ldcs2
-        inc pc + 1
+        inc ip + 1
 ldcs2:  jmp tststk          
         ; 
         ; BB CAP
         ;
 cap:    ldx #$00
-        lda (pc,x)
+        lda (ip,x)
         sta tmp2l2 + 1
-        incr pc
-        lda (pc,x)
+        incr ip
+        lda (ip,x)
         sta tmp2l2
-        incr pc
+        incr ip
         jmp (tmp2l2)        ; jump to new address
         ;
         ; BC LCA
 lca:    ldy #$00
-        lda (pc),y          ; nr of bytes as string length
+        lda (ip),y          ; nr of bytes as string length
         pha
-        incr pc
-        lda pc + 1
-        ldy pc          ; address of string on stack
+        incr ip
+        lda ip + 1
+        ldy ip          ; address of string on stack
         jsr push2
         clc
         pla
-        adc pc          ; nr of bytes, add lenth to PC
-        sta pc
+        adc ip          ; nr of bytes, add lenth to PC
+        sta ip
         bcc lca1
-        inc pc + 1
+        inc ip + 1
 lca1:   jmp tststk
         ; 
         ; BD CSP
         ;
 csp:    ldy #$00
-        lda (pc),y          ; get csp number
+        lda (ip),y          ; get csp number
         asl a           ; *2 for jump table index
         tay 
-        incr pc
+        incr ip
         
         lda csptab, y
         sta tmp2l2
@@ -1522,9 +1522,9 @@ cup2:   jsr pull2           ; complex call with function room
         adc #$00
         sta mp + 1
 cupgo:  ldy #$00
-        lda (pc),y          ; get procedure number
+        lda (ip),y          ; get procedure number
         pha                 ; save on stack
-        incr pc             ; pc := pc + 1
+        incr ip             ; ip := ip + 1
         sec
         lda mp              ; get right place to store PC
         sbc #$05
@@ -1533,22 +1533,22 @@ cupgo:  ldy #$00
         sbc #$00
         sta tmp2l2 + 1
         ldy #$01            ; index into mark package
-        lda pc + 1          ; high part PC
+        lda ip + 1          ; high part PC
         sta (tmp2l2),y      ; store in frame
         dey                 ; next ell
-        lda pc
-        sta (tmp2l2),y      ; low part pc
+        lda ip
+        sta (tmp2l2),y      ; low part ip
         pla                 ; index
         asl a               ; *2 as index for jumptable
         tax            
         lda prcbuf,x  
         clc
         adc #<(BASE+2)
-        sta pc
+        sta ip
         inx
-        lda prcbuf,x        ; pc from table
+        lda prcbuf,x        ; ip from table
         adc #>(BASE+2)
-        sta pc + 1
+        sta ip + 1
         jmp interpr         ; jump to new procedure
         ;
         ; C0 FIX21
@@ -1587,12 +1587,12 @@ gfa:    ldy fa      ; load file handle constant
 mvb:    jsr mover           ; performs a normal move
         ; leaves tmp2l2 to where the blanks should go
         ; and Y=0
-        lda (pc),y
+        lda (ip),y
         sta tmp1l8 + 1
-        incr pc
-        lda (pc),y
+        incr ip
+        lda (ip),y
         sta tmp1l8
-        incr pc             ; pc is now next instruction; tmp1l8 contains the number of blanks
+        incr ip             ; ip is now next instruction; tmp1l8 contains the number of blanks
         jmp mvb2
 mvb1:   lda #' '            ;
         sta (tmp2l2),y      ; move the data
@@ -2269,12 +2269,12 @@ div5:   lsr tmp1l8 + 1
         ;
 compar: jsr setup2          ; tmp3 is right side of compare
         ldy #$00
-        lda (pc),y          ; no to compare
+        lda (ip),y          ; no to compare
         sta tmp1l8 + 1
-        incr pc
-        lda (pc),y
+        incr ip
+        lda (ip),y
         sta tmp1l8
-        incr pc
+        incr ip
 compa1: sec
         lda (tmp2l2),y
         sbc (tmp3l2),y
@@ -2454,10 +2454,10 @@ abend:  lda #<abend_msg
 writepc: lda #' '
         jsr bdos_CONOUT
         sec
-        lda pc
+        lda ip
         sbc progbase
         pha
-        lda pc+1
+        lda ip+1
         sbc progbase+1
 
         jsr phex2
